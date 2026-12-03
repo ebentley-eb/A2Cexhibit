@@ -75,7 +75,7 @@ generateBtn.addEventListener('click', () => {
     };
     const rankPrefix = rankPrefixes[numberVal] || 'Ace';
 
-    // Build filename: e.g. 7SpadesHeads.jpg or KingSpadesHeads.jpg
+    // Build filename at repo root: e.g. 7SpadesHeads.jpg or KingSpadesHeads.jpg
     const imageFileName = rankPrefix === 'Joker'
         ? 'JokerHeads.jpg'
         : `${rankPrefix}${resolvedSuit}Heads.jpg`;
@@ -91,12 +91,12 @@ generateBtn.addEventListener('click', () => {
     displaySection.classList.remove('mode-heads', 'mode-tails');
     displaySection.classList.add(`mode-${coinSide}`);
 
-    // 5. Update display using your NumberSuitHeads.jpg images
+    // 5. Update display using root-level NumberSuitHeads.jpg images
     const cardFace = document.getElementById('cardFace');
     cardFace.innerHTML = `
         <div class="card-rank">${rankPrefix.toUpperCase()}</div>
         <div class="card-center-art">
-            <img src="assets/${imageFileName}" alt="${rankPrefix} of ${resolvedSuit}" onerror="this.style.display='none'; document.getElementById('fallback-letter').style.display='block';" style="width:100%; height:100%; object-fit:contain;">
+            <img src="${imageFileName}" alt="${rankPrefix} of ${resolvedSuit}" onerror="this.style.display='none'; document.getElementById('fallback-letter').style.display='block';" style="width:100%; height:100%; object-fit:contain;">
             <span id="fallback-letter" style="display:none;">${letter || '★'}</span>
         </div>
         <div class="custom-letter-overlay" style="position: absolute; bottom: 10px; right: 10px; font-size: 0.9rem; font-weight: bold;">${letter}</div>
