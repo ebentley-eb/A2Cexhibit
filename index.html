@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>According to Chance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>According to Chance</h1>
+    </header>
+
+    <main class="container">
+        <!-- Control Panel / Form View -->
+        <section class="controls-panel" id="formSection">
+            <h2>Parameters</h2>
+
+            <div class="input-group">
+                <label for="letterInput">1. Letter</label>
+                <input type="text" id="letterInput" maxlength="1" placeholder="e.g. A">
+            </div>
+
+            <div class="input-group">
+                <label for="coinInput">2. Heads / Tails</label>
+                <select id="coinInput">
+                    <option value="heads">Heads</option>
+                    <option value="tails">Tails</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="numberInput">3. Number</label>
+                <input type="number" id="numberInput" min="1" max="14" value="1">
+            </div>
+
+            <div class="input-group">
+                <label for="sequenceInput">4. Letter Sequence</label>
+                <input type="text" id="sequenceInput" placeholder="e.g. XYZ">
+            </div>
+
+            <button id="generateBtn">Generate</button>
+        </section>
+
+        <!-- Display Area: Single Face and Quote -->
+        <section class="display-panel hidden" id="displaySection">
+            <div id="captureArea" class="capture-container">
+                <div class="cards-preview">
+                    <div class="card face-card" id="cardFace">
+                        <div class="card-rank" id="displayRank">ACE</div>
+                        <div class="card-center-art">
+                            <span id="displayLetter">A</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quote-display" id="displayQuote">
+                    "Dancing on the edge is the only place to be." — Trisha Brown
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="downloadBtn" class="action-btn">Download Image</button>
+                <a id="igShareBtn" href="instagram-stories://share" class="action-btn ig-btn" target="_blank">Share to Instagram Story</a>
+            </div>
+
+            <button id="resetBtn">Generate Another</button>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
