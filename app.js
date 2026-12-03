@@ -45,7 +45,6 @@ generateBtn.addEventListener('click', () => {
     const numberVal = parseInt(document.getElementById('numberInput').value, 10);
     const sequence = document.getElementById('sequenceInput').value;
 
-    // Optional suit dropdown if present; defaults to 'Spades'
     const suitSelect = document.getElementById('suitInput');
     const rawSuit = suitSelect ? suitSelect.value.toLowerCase() : 'spades';
     const suitMap = {
@@ -75,9 +74,9 @@ generateBtn.addEventListener('click', () => {
     };
     const rankPrefix = rankPrefixes[numberVal] || 'Ace';
 
-    // Build filename at repo root: e.g. 7SpadesHeads.jpg or KingSpadesHeads.jpg
+    // Build filename at repo root: e.g. AceSpadesHeads.jpg or JokerDiamondsHeads.jpg
     const imageFileName = rankPrefix === 'Joker'
-        ? 'JokerHeads.jpg'
+        ? `Joker${resolvedSuit}Heads.jpg`
         : `${rankPrefix}${resolvedSuit}Heads.jpg`;
 
     // 3. Resolve quote slot (1/4 -> 1, 2/5 -> 2, 3/6 -> 3) and coin side ('heads' or 'tails')
@@ -91,7 +90,7 @@ generateBtn.addEventListener('click', () => {
     displaySection.classList.remove('mode-heads', 'mode-tails');
     displaySection.classList.add(`mode-${coinSide}`);
 
-    // 5. Update display using root-level NumberSuitHeads.jpg images
+    // 5. Update display using root-level RankSuitHeads.jpg images
     const cardFace = document.getElementById('cardFace');
     cardFace.innerHTML = `
         <div class="card-rank">${rankPrefix.toUpperCase()}</div>
